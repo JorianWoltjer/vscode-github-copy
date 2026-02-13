@@ -1,0 +1,68 @@
+{
+  "name": "vscode-github-copy",
+  "displayName": "Copy GitHub URL",
+  "description": "Copy a GitHub URL for the current file (and selected lines) from the explorer, editor tab, or editor context menu.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/example/vscode-github-copy"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:githubCopy.copyUrl"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "githubCopy.copyUrl",
+        "title": "Copy GitHub URL"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "githubCopy.copyUrl",
+          "when": "explorerResourceIsFolder == false",
+          "group": "6_copypath"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "githubCopy.copyUrl",
+          "when": "resourceScheme == file",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "githubCopy.copyUrl",
+          "when": "resourceScheme == file",
+          "group": "1_modification"
+        }
+      ]
+    }
+  },
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npm run compile && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.3.0"
+  }
+}
